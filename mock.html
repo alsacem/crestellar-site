@@ -1,39 +1,35 @@
 <!DOCTYPE html>
 <!-- crestellaracademy.com/mock — the page behind the QR code (and the printed
-     link) on the Crestellar Academy mock papers: how to get the answers and the
-     full solutions in the app.
+     link) on the Crestellar Academy mock papers, and the page to send anyone
+     who wants the papers: how to get them in the app, step by step, with a
+     real screen picture for every step (owner, 2026-12-04: "guide the audience
+     with actual screen pictures so that even an idiot can follow to download
+     the mock").
 
-     TWO STAGES, switched by data-stage on the <html> tag below:
-       "soon"  the in-app mock screen does not exist yet: the page says the
-               answers are coming and asks the visitor to get the app.
-       "live"  the in-app mock screen exists: the page gives the steps.
-     Before switching to "live", read every [data-live] line against the screen
-     as built (its name, where it is opened from, which plan shows the full
-     solutions) and correct the wording here, in both languages.
-     Checked against the screens as built on 2026-11-28 (PLAN_mock_papers.md
-     phase 1, step 6): the live heading, lede and steps 3 and 4 say what the app
-     shows (the tile, the list, Download, the viewer's Share, the Answers page;
-     the answers are an in-app page, never a PDF). Checked again on 2026-11-29
-     for phase 1b (the complete solutions): the lede and step 4 say what the
-     list's Complete solutions row and the solutions page show (Plus or above;
-     Paper 1 Question 1 free for any signed-in student). Checked again on
-     2026-11-30 for phase 2 (Paper 2 in the app): the lede and step 4 say what
-     the list's DO IT IN THE APP section and its Start screen show (45 questions,
-     75 minutes, free with no tokens, marked at once). Checked again on 2026-12-01
-     for phase 3 (Paper 1 in the app): the lede and step 4 say what the list's
-     Paper 1 · long questions row, its Start screen and the Answers page's Mark
-     Paper 1 show (2 h 15 min; marked by you, tapping each mark you earned in our
-     marking scheme; free).
+     The pictures are assets/mock-guide/<step>-<en|zh>.jpg, 600 px wide: an
+     iPhone 16 running the app (4.8's screens for sign-in, Home and the mock
+     papers), English UI for the English page and Chinese UI (on a phone set to
+     Chinese) for the Chinese page, each with the button to tap ringed in
+     orange, a number badge where a picture holds two steps, the screen around
+     it dimmed a little, and the tapping hand of the Instagram videos. They
+     were made on 2026-12-04 with the kit ~/mockwork/guide (lib.sh takes the
+     captures, annotate.py finds each button on the capture and draws the
+     marks). The sign-in pictures show an example number (9123 4567, typed but
+     never sent), never a real one. The Answers page is deliberately NOT
+     pictured: it would publish Set 1's answers to anyone without the app (the
+     home page's picture of it is blurred for the same reason).
+     When a screen here changes in the app (a label, a button's place, the
+     list's rows), take its pictures again and re-read the step's words.
 
      Attribution: to count the installs that come from the papers, replace the
-     three App Store links below with an App Store Connect campaign link
+     two App Store links below with an App Store Connect campaign link
      (App Analytics > Sources > Campaigns, e.g. ct=mock_paper). -->
-<html lang="zh-Hant" data-lang="zh" data-stage="live">
+<html lang="zh-Hant" data-lang="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mock paper answers · 模擬試卷答案 — Crestellar Academy</title>
-<meta name="description" content="How to get the answers and complete solutions to the Crestellar Academy HKDSE Mathematics mock papers in the Crestellar Academy app for iPhone and iPad.">
+<title>2027 DSE Mock Papers: free download · 2027 DSE 模擬試卷免費下載 — Crestellar Academy</title>
+<meta name="description" content="How to download Crestellar Academy’s free 2027 HKDSE Mathematics mock papers in the Crestellar Academy app for iPhone and iPad, step by step with pictures, and check the answers.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1E1B30">
 <meta name="apple-itunes-app" content="app-id=6670178477">
@@ -46,15 +42,13 @@
   :root{
     --shell:#1E1B30; --shell-deep:#14111F; --card:#242038;
     --accent:#F98A1F; --teal:#1A9FBE; --gold:#F5D100;
-    --text:#F4F2FA; --dim:rgba(244,242,250,.66); --faint:rgba(244,242,250,.40); --line:rgba(255,255,255,.10);
+    --text:#F4F2FA; --dim:rgba(244,242,250,.70); --faint:rgba(244,242,250,.42); --line:rgba(255,255,255,.10);
     --body:"Hanken Grotesk","Noto Sans TC",-apple-system,"PingFang HK","PingFang TC",sans-serif;
     --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html[data-lang="en"] [data-zh]{display:none!important}
   html[data-lang="zh"] [data-en]{display:none!important}
-  html[data-stage="soon"] [data-live]{display:none!important}
-  html[data-stage="live"] [data-soon]{display:none!important}
   body{
     min-height:100vh;
     background:radial-gradient(900px 520px at 85% -10%, #2B2547 0%, transparent 62%),
@@ -64,7 +58,7 @@
   }
   html[data-lang="zh"] body{font-family:"Noto Sans TC",-apple-system,"PingFang HK","PingFang TC",sans-serif}
   a{color:var(--teal)}
-  .page{max-width:620px;margin:0 auto;padding:0 clamp(18px,5vw,28px) 44px}
+  .page{max-width:660px;margin:0 auto;padding:0 clamp(16px,4.5vw,28px) 44px}
 
   header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 8px}
   .brand img{height:42px;width:auto;display:block}
@@ -74,27 +68,52 @@
 
   .eyebrow{margin-top:26px;font:600 12.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
   html[data-lang="zh"] .eyebrow{font-family:"Noto Sans TC",sans-serif;font-weight:700;letter-spacing:.06em;font-size:13.5px}
-  h1{margin-top:10px;font:800 clamp(34px,9vw,46px)/1.08 "Bricolage Grotesque",var(--body);letter-spacing:-.01em}
-  html[data-lang="zh"] h1{font-family:"Noto Sans TC",sans-serif;font-weight:900;line-height:1.2;letter-spacing:0}
+  h1{margin-top:10px;font:800 clamp(32px,8.6vw,44px)/1.1 "Bricolage Grotesque",var(--body);letter-spacing:-.01em}
+  html[data-lang="zh"] h1{font-family:"Noto Sans TC",sans-serif;font-weight:900;line-height:1.22;letter-spacing:0}
   h1 em{font-style:normal;color:var(--accent)}
+  .nw{white-space:nowrap}
   .lede{margin-top:14px;color:var(--dim);font-size:17.5px}
 
-  .get{margin-top:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-  .get img{height:54px;width:auto;display:block}
-  .get small{color:var(--faint);font-size:14px;line-height:1.45}
+  h2{margin-top:38px;font:700 14px/1.4 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+  html[data-lang="en"] .k{margin:0}
+  html[data-lang="zh"] h2{letter-spacing:.14em;font-size:14.5px;text-transform:none}
 
-  h2{margin-top:40px;font:700 14px/1.4 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
-  html[data-lang="zh"] h2{letter-spacing:.14em;font-size:14.5px}
-  ol.steps{list-style:none;margin-top:12px;display:grid;gap:10px;counter-reset:step}
-  ol.steps li{counter-increment:step;position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px 15px 62px}
-  ol.steps li::before{content:counter(step);position:absolute;left:16px;top:15px;width:32px;height:32px;border-radius:50%;
-    background:var(--accent);color:#1E1B30;font:800 16px/32px "Bricolage Grotesque",var(--body);text-align:center}
-  ol.steps b{display:block;font-weight:700;font-size:17px;line-height:1.4}
-  ol.steps span.d{display:block;color:var(--dim);font-size:15.5px;line-height:1.5;margin-top:2px}
-  ol.steps li.wait{border-style:dashed;background:transparent}
-  ol.steps li.wait::before{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
-  .tag{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:rgba(245,209,0,.14);color:var(--gold);
-    font:700 11.5px/1.6 var(--body);letter-spacing:.04em;vertical-align:2px;white-space:nowrap}
+  /* the steps */
+  ol.guide{list-style:none;margin-top:14px;display:grid;gap:18px;counter-reset:step}
+  .g-step{counter-increment:step;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px clamp(14px,4vw,22px) 22px}
+  .g-head{display:flex;align-items:center;gap:12px}
+  .g-head::before{content:counter(step);flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#1E1B30;
+    font:800 19px/38px "Bricolage Grotesque",var(--body);text-align:center}
+  .g-head h3{font-size:20px;line-height:1.3;font-weight:700}
+  html[data-lang="zh"] .g-head h3{font-weight:900}
+  .g-step p{margin-top:10px;color:var(--dim);font-size:16.5px;line-height:1.6}
+  .g-step p b{color:var(--text);font-weight:700}
+  .g-step p.small{font-size:15px;color:var(--faint)}
+  .k{display:inline-block;white-space:nowrap;margin:0 2px;padding:0 9px;border-radius:999px;background:rgba(249,138,31,.17);
+    color:#FFB066;font-weight:700;font-size:.94em;line-height:1.6}
+  .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-right:4px;border-radius:50%;
+    background:var(--accent);color:#1E1B30;font:800 13px/1 "Bricolage Grotesque",var(--body);vertical-align:2px}
+
+  .get{margin-top:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .get .icon{display:flex;align-items:center;gap:10px;color:var(--faint);font-size:14px;line-height:1.35}
+  .get .icon img{width:58px;height:58px;border-radius:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+  .get .badge img{height:54px;width:auto;display:block}
+
+  .g-shots{margin-top:18px;display:grid;gap:14px;justify-items:center}
+  .g-shots.two{grid-template-columns:1fr 1fr;align-items:start}
+  .g-fig{width:100%;max-width:290px;container-type:inline-size}
+  .g-fig figcaption{margin-top:10px;font-size:14.5px;line-height:1.45;color:var(--dim);text-align:center}
+  /* the phone frame, as on the home page */
+  .phone{padding:3.2%;border-radius:40px;border-radius:15cqi;
+    background:linear-gradient(155deg,#6E6893 0%,#2A2640 24%,#15131F 58%,#3E3958 100%);
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.24),inset 0 0 0 5px #0A0911,0 28px 56px -26px rgba(0,0,0,.92)}
+  .phone img{display:block;width:100%;height:auto;border-radius:32px;border-radius:12.4cqi}
+  /* a screen shown only down to the part that matters: the phone fades out below it */
+  .phone.cut{-webkit-mask-image:linear-gradient(to bottom,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,#000 86%,transparent 100%)}
+
+  .more{list-style:none;margin-top:12px;display:grid;gap:10px}
+  .more li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--dim);font-size:15.5px;line-height:1.55}
+  .more li b{display:block;color:var(--text);font-size:16.5px;margin-bottom:2px}
 
   .note{margin-top:22px;padding:14px 16px;border-left:3px solid var(--teal);background:rgba(26,159,190,.09);border-radius:0 12px 12px 0;color:var(--dim);font-size:15.5px}
   .note b{color:var(--text);font-weight:600}
@@ -118,61 +137,156 @@
       <span data-zh>HKDSE 數學 · 模擬試卷</span>
     </p>
     <h1>
-      <span data-soon><span data-en>Answers and <em>full solutions</em></span><span data-zh>答案同<em>詳細題解</em></span></span>
-      <span data-live><span data-en>Your answers, <em>free in the app</em></span><span data-zh>答案<em>免費</em>喺 App 睇</span></span>
+      <span data-en>Get the 2027 DSE mock papers, <em>free</em></span>
+      <span data-zh><em>免費</em>攞 2027 DSE <span class="nw">模擬試卷</span></span>
     </h1>
-
-    <p class="lede" data-soon>
-      <span data-en>You scanned a Crestellar Academy mock paper. Its answers and full worked solutions are coming to the Crestellar Academy app. Get the app now, so you have it when they arrive.</span>
-      <span data-zh>你掃嘅係 Crestellar Academy 模擬試卷。呢份卷嘅答案同詳細題解，即將喺 Crestellar Academy App 入面推出。而家下載定個 App，一推出就睇到。</span>
+    <p class="lede">
+      <span data-en>Crestellar Academy’s mock papers for the 2027 HKDSE Maths exam are free in our app: download Paper&nbsp;1 and Paper&nbsp;2 to print, then check your answers there too. Follow the pictures, one step at a time.</span>
+      <span data-zh>Crestellar Academy 為 2027 年 DSE 數學出嘅模擬試卷，喺我哋個 App 免費下載：卷⁠一同卷⁠二可以列印出嚟做，之後喺 App 入面免費對答案。跟住下面啲圖，一步一步做就得。</span>
     </p>
-    <p class="lede" data-live>
-      <span data-en>You scanned a Crestellar Academy mock paper. Its answers are free in the Crestellar Academy app, and its complete solutions, every step of every question, are there too with Plus or above. You can also mark your Paper&nbsp;1 there with our marking scheme, free, and sit either paper in the app, timed. Four steps:</span>
-      <span data-zh>你掃嘅係 Crestellar Academy 模擬試卷。呢份卷嘅答案喺 Crestellar Academy App 入面免費睇；完整題解（每⁠一⁠題、每⁠一⁠步）亦喺 App 入面，需要 Plus 或以上計劃。你亦可以喺 App 入面用我哋嘅評卷參考為你份卷⁠一評分（免費），或者限⁠時⁠作⁠答任何一⁠份⁠卷。四個步驟：</span>
-    </p>
-
-    <div class="get">
-      <a href="https://apps.apple.com/hk/app/crestellar-academy/id6670178477"><img src="assets/app-store-badge.png" alt="Download on the App Store" width="156" height="54"></a>
-      <small>
-        <span data-en>Free to download.<br>For iPhone and iPad.</span>
-        <span data-zh>免費下載。<br>支援 iPhone 同 iPad。</span>
-      </small>
-    </div>
 
     <h2>
-      <span data-en>How it works</span>
-      <span data-zh>點樣做</span>
+      <span data-en>Step by step</span>
+      <span data-zh>一步一步跟住做</span>
     </h2>
-    <ol class="steps">
-      <li>
-        <b><span data-en>Download the app</span><span data-zh>下載 App</span></b>
-        <span class="d"><span data-en>Search “Crestellar Academy” in the App Store, or tap the button above.</span><span data-zh>喺 App Store 搜尋「Crestellar Academy」，或者撳上面個掣。</span></span>
-      </li>
-      <li>
-        <b><span data-en>Create a free account</span><span data-zh>免費開戶口</span></b>
-        <span class="d"><span data-en>Sign up with your phone number. It takes about a minute.</span><span data-zh>用電話號碼登記，大約一分鐘就得。</span></span>
+    <ol class="guide">
+
+      <li class="g-step">
+        <div class="g-head"><h3><span data-en>Download the app</span><span data-zh>下載 App</span></h3></div>
+        <p><span data-en>Search “Crestellar&nbsp;Academy” in the App Store, or tap the button. It’s free, for iPhone and iPad.</span><span data-zh>喺 App Store 搜尋「Crestellar&nbsp;Academy」，或者撳下⁠面個掣。免費下⁠載，支援 iPhone 同 iPad。</span></p>
+        <div class="get">
+          <a class="badge" href="https://apps.apple.com/hk/app/crestellar-academy/id6670178477"><img src="assets/app-store-badge.png" alt="Download on the App Store" width="156" height="54"></a>
+          <span class="icon"><img src="assets/app-icon.png" alt="The Crestellar Academy app icon" width="58" height="58"><span data-en>Look for<br>this icon</span><span data-zh>認住<br>呢個圖示</span></span>
+        </div>
       </li>
 
-      <!-- stage "soon" -->
-      <li class="wait" data-soon>
-        <b><span data-en>Open the mock paper in the app</span><span data-zh>喺 App 入面開呢份模擬卷</span><span class="tag"><span data-en>Coming soon</span><span data-zh>即將推出</span></span></b>
-        <span class="d"><span data-en>Check your answers there, free. The complete solutions, every step of every question, need Plus or above.</span><span data-zh>喺嗰度免費對答案；完整題解（每⁠一⁠題、每⁠一⁠步）需要 Plus 或以上計劃。</span></span>
+      <li class="g-step">
+        <div class="g-head"><h3><span data-en>Sign in with your phone number</span><span data-zh>用電話號碼登入</span></h3></div>
+        <p>
+          <span data-en><span class="nw"><span class="n">1</span>Type</span> your mobile number. <span class="nw"><span class="n">2</span>Tap <span class="k">Get SMS Code</span>.</span> <span class="nw"><span class="n">3</span>Type</span> the 6‑digit code from the SMS.</span>
+          <span data-zh><span class="nw"><span class="n">1</span>輸入</span>手提電話號碼。<span class="nw"><span class="n">2</span>撳<span class="k">取得 SMS 驗證碼</span>。</span><span class="nw"><span class="n">3</span>輸入</span>短訊收到嘅 6&nbsp;位數字驗證碼。</span>
+        </p>
+        <p class="small">
+          <span data-en>First time? The app then asks for your name, email and form: fill them in and <span class="nw">tap <span class="k">Submit</span>.</span> It’s free.</span>
+          <span data-zh>第一次用？之後會叫你填全名、電郵同年級，填好<span class="nw">撳<span class="k">提交</span>就得</span>，完全免⁠費。</span>
+        </p>
+        <div class="g-shots two">
+          <figure class="g-fig">
+            <div class="phone">
+              <img data-en src="assets/mock-guide/login-en.jpg" alt="The sign-in page: 1 the phone number typed in, 2 Get SMS Code" width="600" height="1301" loading="lazy" decoding="async">
+              <img data-zh src="assets/mock-guide/login-zh.jpg" alt="登入頁：1 輸入電話號碼，2 撳「取得 SMS 驗證碼」" width="600" height="1301" loading="lazy" decoding="async">
+            </div>
+            <figcaption><span data-en>Example number shown</span><span data-zh>圖中係示範號碼</span></figcaption>
+          </figure>
+          <figure class="g-fig">
+            <div class="phone">
+              <img data-en src="assets/mock-guide/code-en.jpg" alt="The code box: 3 type the 6-digit code from the SMS" width="600" height="1301" loading="lazy" decoding="async">
+              <img data-zh src="assets/mock-guide/code-zh.jpg" alt="驗證碼框：3 輸入短訊收到嘅 6 位數字驗證碼" width="600" height="1301" loading="lazy" decoding="async">
+            </div>
+            <figcaption><span data-en>The code comes by SMS</span><span data-zh>驗證碼會用短訊傳⁠嚟</span></figcaption>
+          </figure>
+        </div>
       </li>
 
-      <!-- stage "live": check every line against the screen as built -->
-      <li data-live>
-        <b><span data-en>Open 2027 DSE Mock Papers</span><span data-zh>開「2027 DSE 模擬試卷」</span></b>
-        <span class="d"><span data-en>On Home, tap the 2027 DSE Mock Papers tile, beside the Exam Calculator. Find the set named on your cover, for example 2027 Mock Set&nbsp;1, tap Download beside Paper&nbsp;1 or Paper&nbsp;2, then Open. In the paper, Share saves it to Files or prints it.</span><span data-zh>喺主頁撳考試計算機隔籬嗰個「2027 DSE 模擬試卷」掣，搵返你份卷封面寫嘅名，例如 2027 Mock Set&nbsp;1，撳卷⁠一或者卷⁠二隔籬嘅「下⁠載」，再撳「開⁠啟」。打開咗份卷，撳「分⁠享」就可以存落「檔⁠案」或者打印。</span></span>
+      <li class="g-step">
+        <div class="g-head"><h3><span data-en>Tap 2027 DSE Mock Papers</span><span data-zh>撳「2027 DSE 模⁠擬⁠試⁠卷」</span></h3></div>
+        <p>
+          <span data-en>On Home, <span class="nw">tap <span class="k">2027 DSE Mock Papers</span>,</span> beside the Exam Calculator. On iPhone it’s at the bottom of the screen; on iPad, at the top.</span>
+          <span data-zh>喺主頁<span class="nw">撳<span class="k">2027 DSE 模擬試卷</span>，</span>就喺考試計算機隔籬。iPhone 喺畫面最下面；iPad 喺最上面。</span>
+        </p>
+        <div class="g-shots">
+          <figure class="g-fig">
+            <div class="phone">
+              <img data-en src="assets/mock-guide/home-en.jpg" alt="Home in the app, with 2027 DSE Mock Papers ringed, beside the Exam Calculator" width="600" height="1301" loading="lazy" decoding="async">
+              <img data-zh src="assets/mock-guide/home-zh.jpg" alt="App 主頁，圈住考試計算機隔籬嘅「2027 DSE 模擬試卷」" width="600" height="1301" loading="lazy" decoding="async">
+            </div>
+          </figure>
+        </div>
       </li>
-      <li data-live>
-        <b><span data-en>Check your answers and the solutions</span><span data-zh>對答案、睇題解</span></b>
-        <span class="d"><span data-en>Tap Open beside Answers: the final answer to every part of Paper&nbsp;1 and the answer to each of Paper&nbsp;2’s 45&nbsp;questions, free in the app. Tap Open beside Complete solutions for every step of every question in both papers, written the HKDSE way (Plus or above; Paper&nbsp;1 Question&nbsp;1 is free). Did Paper&nbsp;1 on paper? On the Answers page, tap Mark Paper&nbsp;1, then tap each mark you earned in our marking scheme: you see your score and the level it matches. Haven’t done the papers yet? Under Do it in the app, tap Start beside Paper&nbsp;2 · timed (45&nbsp;questions in 75&nbsp;minutes, marked the moment you submit) or beside Paper&nbsp;1 · long questions (2&nbsp;h&nbsp;15&nbsp;min, then you mark it yourself). Both are free.</span><span data-zh>撳「答⁠案」隔籬嘅「開⁠啟」：卷⁠一每部分嘅最後答案，同卷⁠二 45&nbsp;題嘅答案，喺 App 入面免費睇。撳「完⁠整⁠題⁠解」隔籬嘅「開⁠啟」，就睇到兩⁠份⁠卷每⁠一⁠題、每⁠一⁠步，按 DSE 格式寫出（需要 Plus 或以上計劃；卷⁠一第&nbsp;1&nbsp;題免費）。卷⁠一喺紙上做咗？喺「答⁠案」版撳「為⁠卷⁠一⁠評⁠分」，再喺評卷參考撳你攞到嘅每⁠一⁠分，就睇到分數同相應等級。未做卷？喺「在 App 內⁠作⁠答」，撳「卷⁠二 · 限⁠時⁠作⁠答」隔籬嘅「開⁠始」（45&nbsp;題、75&nbsp;分⁠鐘，交卷即時評分），或者「卷⁠一 · 長⁠題⁠目」隔籬嘅「開⁠始」（2&nbsp;小⁠時&nbsp;15&nbsp;分⁠鐘，之後自己評分）。兩⁠份⁠卷都免費。</span></span>
+
+      <li class="g-step">
+        <div class="g-head"><h3><span data-en>Tap Download</span><span data-zh>撳「下載」</span></h3></div>
+        <p>
+          <span data-en>Under <b>2027 Mock Set&nbsp;1</b>, <span class="nw">tap <span class="k">Download</span></span> beside Paper&nbsp;1, and beside Paper&nbsp;2. A ring shows how far each download has got.</span>
+          <span data-zh>喺 <b>2027 Mock Set&nbsp;1</b> 下面，撳卷⁠一同卷⁠二隔籬<span class="nw">嘅<span class="k">下載</span>。</span>下載緊會有個圓圈顯示進度。</span>
+        </p>
+        <div class="g-shots">
+          <figure class="g-fig">
+            <div class="phone cut">
+              <img data-en src="assets/mock-guide/list-en.jpg" alt="The 2027 DSE Mock Papers page: Download ringed beside Paper 1 and Paper 2" width="600" height="1128" loading="lazy" decoding="async">
+              <img data-zh src="assets/mock-guide/list-zh.jpg" alt="2027 DSE 模擬試卷頁：圈住卷一同卷二隔籬嘅「下載」" width="600" height="1051" loading="lazy" decoding="async">
+            </div>
+          </figure>
+        </div>
+      </li>
+
+      <li class="g-step">
+        <div class="g-head"><h3><span data-en>Print it or save it</span><span data-zh>列印或者儲存</span></h3></div>
+        <p>
+          <span data-en>When it has downloaded, the paper opens by itself. <span class="nw">Tap <span class="k">Share</span></span> at the top right, <span class="nw">then <span class="k">Print</span>,</span> or <span class="nw"><span class="k">Save to Files</span>.</span></span>
+          <span data-zh>下載好，份卷會自動打開。撳右⁠上⁠角<span class="nw">嘅<span class="k">分享</span>，</span><span class="nw">再揀<span class="k">列印</span></span>或者<span class="nw"><span class="k">儲存至檔案</span>。</span></span>
+        </p>
+        <p class="small">
+          <span data-en>The papers stay on your phone: next time, <span class="nw">tap <span class="k">Open</span></span> beside them, even without the internet.</span>
+          <span data-zh>份卷會留喺你部機：下次撳隔籬<span class="nw">嘅<span class="k">開啟</span>就得</span>，冇網都打得開。</span>
+        </p>
+        <div class="g-shots two">
+          <figure class="g-fig">
+            <div class="phone">
+              <img data-en src="assets/mock-guide/paper-en.jpg" alt="Paper 1 open in the app, with Share ringed at the top right" width="600" height="1301" loading="lazy" decoding="async">
+              <img data-zh src="assets/mock-guide/paper-zh.jpg" alt="App 入面打開咗卷一，圈住右上角嘅「分享」" width="600" height="1301" loading="lazy" decoding="async">
+            </div>
+            <figcaption><span data-en>The paper, open</span><span data-zh>打開咗嘅試卷</span></figcaption>
+          </figure>
+          <figure class="g-fig">
+            <div class="phone cut">
+              <img data-en src="assets/mock-guide/share-en.jpg" alt="After Share: Print, or Save to Files, ringed" width="600" height="677" loading="lazy" decoding="async">
+              <img data-zh src="assets/mock-guide/share-zh.jpg" alt="撳「分享」之後：圈住「列印」同「儲存至檔案」" width="600" height="677" loading="lazy" decoding="async">
+            </div>
+            <figcaption><span data-en>Print, or Save to Files</span><span data-zh>列印，或者<span class="nw">儲存至檔案</span></span></figcaption>
+          </figure>
+        </div>
+      </li>
+
+      <li class="g-step">
+        <div class="g-head"><h3><span data-en>Check your answers</span><span data-zh>對答案</span></h3></div>
+        <p>
+          <span data-en>Back on the page, <span class="nw">tap <span class="k">Open</span></span> beside <b>Answers</b>: the final answer to every question of both papers, free in the app.</span>
+          <span data-zh>返到試卷頁，撳<b>答案</b>隔籬<span class="nw">嘅<span class="k">開啟</span>：</span>兩份卷每⁠一題嘅最後答⁠案，喺 App 入面<span class="nw">免費睇。</span></span>
+        </p>
+        <div class="g-shots">
+          <figure class="g-fig">
+            <div class="phone cut">
+              <img data-en src="assets/mock-guide/answers-en.jpg" alt="The page again: Paper 1 saved on this iPhone, and Open ringed beside Answers" width="600" height="1128" loading="lazy" decoding="async">
+              <img data-zh src="assets/mock-guide/answers-zh.jpg" alt="再返到試卷頁：卷一已儲存在此 iPhone，圈住「答案」隔籬嘅「開啟」" width="600" height="1071" loading="lazy" decoding="async">
+            </div>
+          </figure>
+        </div>
       </li>
     </ol>
 
+    <h2>
+      <span data-en>More in the app</span>
+      <span data-zh>App 入面仲有</span>
+    </h2>
+    <ul class="more">
+      <li>
+        <span data-en><b>Complete solutions</b>Every step of every question in both papers, written the HKDSE way. Plus or above; Paper&nbsp;1 Question&nbsp;1 is free.</span>
+        <span data-zh><b>完整題解</b>兩份卷每⁠一題、每⁠一步，按 DSE 格式寫出。需要 Plus 或以上計劃；卷⁠一第&nbsp;1&nbsp;題免費。</span>
+      </li>
+      <li>
+        <span data-en><b>Sit a paper in the app</b>Under “Do it in the app”, <span class="nw">tap <span class="k">Start</span>:</span> Paper&nbsp;2 is 45&nbsp;questions in 75&nbsp;minutes, marked the moment you submit; Paper&nbsp;1 is 2&nbsp;h&nbsp;15&nbsp;min, then you mark it yourself. Free.</span>
+        <span data-zh><b>喺 App 入面限時作答</b>喺「在 App 內作答」<span class="nw">撳<span class="k">開始</span>：</span>卷⁠二 45&nbsp;題、75&nbsp;分⁠鐘，交卷即時評⁠分；卷⁠一 2&nbsp;小⁠時&nbsp;15&nbsp;分⁠鐘，之後自己評⁠分。免費。</span>
+      </li>
+      <li>
+        <span data-en><b>Did Paper&nbsp;1 on paper?</b>On the Answers page, <span class="nw">tap <span class="k">Mark Paper 1</span>,</span> then tap each mark you earned in our marking scheme: you see your score and the level it matches. Free.</span>
+        <span data-zh><b>卷⁠一喺紙上做咗？</b>喺「答⁠案」版<span class="nw">撳<span class="k">為卷一評分</span>，</span>再喺評卷參考撳你攞到嘅每⁠一⁠分，就睇到分數同相應等級。免費。</span>
+      </li>
+    </ul>
+
     <p class="note">
       <span data-en><b>On a computer or an Android phone?</b> The app runs on iPhone and iPad. Open this page on one of them, or scan the code on the paper again with its camera.</span>
-      <span data-zh><b>用緊電腦或者 Android 手機？</b>個 App 只支援 iPhone 同 iPad。用 iPhone 或 iPad 開呢頁，或者用佢個相機再掃一次試卷上面個 QR code。</span>
+      <span data-zh><b>用緊電腦或者 Android 手機？</b>個 App 只支援 iPhone 同 iPad。用 iPhone 或 iPad 開呢⁠頁，或者用佢個相機再掃一次試卷上面個 QR&nbsp;code。</span>
     </p>
   </main>
 
