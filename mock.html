@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<!-- crestellaracademy.com/mock — the page behind the QR code (and the printed
+     link) on the Crestellar Academy mock papers: how to get the answers and the
+     full solutions in the app.
+
+     TWO STAGES, switched by data-stage on the <html> tag below:
+       "soon"  the in-app mock screen does not exist yet: the page says the
+               answers are coming and asks the visitor to get the app.
+       "live"  the in-app mock screen exists: the page gives the steps.
+     Before switching to "live", read every [data-live] line against the screen
+     as built (its name, where it is opened from, which plan shows the full
+     solutions) and correct the wording here, in both languages.
+     Checked against the screens as built on 2026-11-28 (PLAN_mock_papers.md
+     phase 1, step 6): the live heading, lede and steps 3 and 4 say what the app
+     shows (the tile, the list, Download, the viewer's Share, the Answers page;
+     the answers are an in-app page, never a PDF). Checked again on 2026-11-29
+     for phase 1b (the complete solutions): the lede and step 4 say what the
+     list's Complete solutions row and the solutions page show (Plus or above;
+     Paper 1 Question 1 free for any signed-in student). Checked again on
+     2026-11-30 for phase 2 (Paper 2 in the app): the lede and step 4 say what
+     the list's DO IT IN THE APP section and its Start screen show (45 questions,
+     75 minutes, free with no tokens, marked at once). Checked again on 2026-12-01
+     for phase 3 (Paper 1 in the app): the lede and step 4 say what the list's
+     Paper 1 · long questions row, its Start screen and the Answers page's Mark
+     Paper 1 show (2 h 15 min; marked by you, tapping each mark you earned in our
+     marking scheme; free).
+
+     Attribution: to count the installs that come from the papers, replace the
+     three App Store links below with an App Store Connect campaign link
+     (App Analytics > Sources > Campaigns, e.g. ct=mock_paper). -->
+<html lang="zh-Hant" data-lang="zh" data-stage="live">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock paper answers · 模擬試卷答案 — Crestellar Academy</title>
+<meta name="description" content="How to get the answers and complete solutions to the Crestellar Academy HKDSE Mathematics mock papers in the Crestellar Academy app for iPhone and iPad.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E1B30">
+<meta name="apple-itunes-app" content="app-id=6670178477">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --shell:#1E1B30; --shell-deep:#14111F; --card:#242038;
+    --accent:#F98A1F; --teal:#1A9FBE; --gold:#F5D100;
+    --text:#F4F2FA; --dim:rgba(244,242,250,.66); --faint:rgba(244,242,250,.40); --line:rgba(255,255,255,.10);
+    --body:"Hanken Grotesk","Noto Sans TC",-apple-system,"PingFang HK","PingFang TC",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html[data-lang="en"] [data-zh]{display:none!important}
+  html[data-lang="zh"] [data-en]{display:none!important}
+  html[data-stage="soon"] [data-live]{display:none!important}
+  html[data-stage="live"] [data-soon]{display:none!important}
+  body{
+    min-height:100vh;
+    background:radial-gradient(900px 520px at 85% -10%, #2B2547 0%, transparent 62%),
+               linear-gradient(180deg, var(--shell) 0%, var(--shell-deep) 100%);
+    color:var(--text); font-family:var(--body); font-size:17px; line-height:1.6;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  html[data-lang="zh"] body{font-family:"Noto Sans TC",-apple-system,"PingFang HK","PingFang TC",sans-serif}
+  a{color:var(--teal)}
+  .page{max-width:620px;margin:0 auto;padding:0 clamp(18px,5vw,28px) 44px}
+
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 8px}
+  .brand img{height:42px;width:auto;display:block}
+  .lang-toggle{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.06)}
+  .lang-toggle button{appearance:none;border:0;background:transparent;color:var(--dim);font:600 13px/1 var(--body);padding:9px 14px;cursor:pointer}
+  .lang-toggle button.on{background:var(--text);color:#1E1B30}
+
+  .eyebrow{margin-top:26px;font:600 12.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+  html[data-lang="zh"] .eyebrow{font-family:"Noto Sans TC",sans-serif;font-weight:700;letter-spacing:.06em;font-size:13.5px}
+  h1{margin-top:10px;font:800 clamp(34px,9vw,46px)/1.08 "Bricolage Grotesque",var(--body);letter-spacing:-.01em}
+  html[data-lang="zh"] h1{font-family:"Noto Sans TC",sans-serif;font-weight:900;line-height:1.2;letter-spacing:0}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{margin-top:14px;color:var(--dim);font-size:17.5px}
+
+  .get{margin-top:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .get img{height:54px;width:auto;display:block}
+  .get small{color:var(--faint);font-size:14px;line-height:1.45}
+
+  h2{margin-top:40px;font:700 14px/1.4 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+  html[data-lang="zh"] h2{letter-spacing:.14em;font-size:14.5px}
+  ol.steps{list-style:none;margin-top:12px;display:grid;gap:10px;counter-reset:step}
+  ol.steps li{counter-increment:step;position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px 15px 62px}
+  ol.steps li::before{content:counter(step);position:absolute;left:16px;top:15px;width:32px;height:32px;border-radius:50%;
+    background:var(--accent);color:#1E1B30;font:800 16px/32px "Bricolage Grotesque",var(--body);text-align:center}
+  ol.steps b{display:block;font-weight:700;font-size:17px;line-height:1.4}
+  ol.steps span.d{display:block;color:var(--dim);font-size:15.5px;line-height:1.5;margin-top:2px}
+  ol.steps li.wait{border-style:dashed;background:transparent}
+  ol.steps li.wait::before{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
+  .tag{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:rgba(245,209,0,.14);color:var(--gold);
+    font:700 11.5px/1.6 var(--body);letter-spacing:.04em;vertical-align:2px;white-space:nowrap}
+
+  .note{margin-top:22px;padding:14px 16px;border-left:3px solid var(--teal);background:rgba(26,159,190,.09);border-radius:0 12px 12px 0;color:var(--dim);font-size:15.5px}
+  .note b{color:var(--text);font-weight:600}
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--faint);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  footer a{color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <a class="brand" href="/" aria-label="Crestellar Academy"><img src="assets/logo-full.png" alt="Crestellar Academy"></a>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" id="btn-en">EN</button>
+      <button type="button" id="btn-zh">中</button>
+    </div>
+  </header>
+
+  <main>
+    <p class="eyebrow">
+      <span data-en>HKDSE Mathematics · Mock papers</span>
+      <span data-zh>HKDSE 數學 · 模擬試卷</span>
+    </p>
+    <h1>
+      <span data-soon><span data-en>Answers and <em>full solutions</em></span><span data-zh>答案同<em>詳細題解</em></span></span>
+      <span data-live><span data-en>Your answers, <em>free in the app</em></span><span data-zh>答案<em>免費</em>喺 App 睇</span></span>
+    </h1>
+
+    <p class="lede" data-soon>
+      <span data-en>You scanned a Crestellar Academy mock paper. Its answers and full worked solutions are coming to the Crestellar Academy app. Get the app now, so you have it when they arrive.</span>
+      <span data-zh>你掃嘅係 Crestellar Academy 模擬試卷。呢份卷嘅答案同詳細題解，即將喺 Crestellar Academy App 入面推出。而家下載定個 App，一推出就睇到。</span>
+    </p>
+    <p class="lede" data-live>
+      <span data-en>You scanned a Crestellar Academy mock paper. Its answers are free in the Crestellar Academy app, and its complete solutions, every step of every question, are there too with Plus or above. You can also mark your Paper&nbsp;1 there with our marking scheme, free, and sit either paper in the app, timed. Four steps:</span>
+      <span data-zh>你掃嘅係 Crestellar Academy 模擬試卷。呢份卷嘅答案喺 Crestellar Academy App 入面免費睇；完整題解（每⁠一⁠題、每⁠一⁠步）亦喺 App 入面，需要 Plus 或以上計劃。你亦可以喺 App 入面用我哋嘅評卷參考為你份卷⁠一評分（免費），或者限⁠時⁠作⁠答任何一⁠份⁠卷。四個步驟：</span>
+    </p>
+
+    <div class="get">
+      <a href="https://apps.apple.com/hk/app/crestellar-academy/id6670178477"><img src="assets/app-store-badge.png" alt="Download on the App Store" width="156" height="54"></a>
+      <small>
+        <span data-en>Free to download.<br>For iPhone and iPad.</span>
+        <span data-zh>免費下載。<br>支援 iPhone 同 iPad。</span>
+      </small>
+    </div>
+
+    <h2>
+      <span data-en>How it works</span>
+      <span data-zh>點樣做</span>
+    </h2>
+    <ol class="steps">
+      <li>
+        <b><span data-en>Download the app</span><span data-zh>下載 App</span></b>
+        <span class="d"><span data-en>Search “Crestellar Academy” in the App Store, or tap the button above.</span><span data-zh>喺 App Store 搜尋「Crestellar Academy」，或者撳上面個掣。</span></span>
+      </li>
+      <li>
+        <b><span data-en>Create a free account</span><span data-zh>免費開戶口</span></b>
+        <span class="d"><span data-en>Sign up with your phone number. It takes about a minute.</span><span data-zh>用電話號碼登記，大約一分鐘就得。</span></span>
+      </li>
+
+      <!-- stage "soon" -->
+      <li class="wait" data-soon>
+        <b><span data-en>Open the mock paper in the app</span><span data-zh>喺 App 入面開呢份模擬卷</span><span class="tag"><span data-en>Coming soon</span><span data-zh>即將推出</span></span></b>
+        <span class="d"><span data-en>Check your answers there, free. The complete solutions, every step of every question, need Plus or above.</span><span data-zh>喺嗰度免費對答案；完整題解（每⁠一⁠題、每⁠一⁠步）需要 Plus 或以上計劃。</span></span>
+      </li>
+
+      <!-- stage "live": check every line against the screen as built -->
+      <li data-live>
+        <b><span data-en>Open 2027 DSE Mock Papers</span><span data-zh>開「2027 DSE 模擬試卷」</span></b>
+        <span class="d"><span data-en>On Home, tap the 2027 DSE Mock Papers tile, beside the Exam Calculator. Find the set named on your cover, for example 2027 Mock Set&nbsp;1, tap Download beside Paper&nbsp;1 or Paper&nbsp;2, then Open. In the paper, Share saves it to Files or prints it.</span><span data-zh>喺主頁撳考試計算機隔籬嗰個「2027 DSE 模擬試卷」掣，搵返你份卷封面寫嘅名，例如 2027 Mock Set&nbsp;1，撳卷⁠一或者卷⁠二隔籬嘅「下⁠載」，再撳「開⁠啟」。打開咗份卷，撳「分⁠享」就可以存落「檔⁠案」或者打印。</span></span>
+      </li>
+      <li data-live>
+        <b><span data-en>Check your answers and the solutions</span><span data-zh>對答案、睇題解</span></b>
+        <span class="d"><span data-en>Tap Open beside Answers: the final answer to every part of Paper&nbsp;1 and the answer to each of Paper&nbsp;2’s 45&nbsp;questions, free in the app. Tap Open beside Complete solutions for every step of every question in both papers, written the HKDSE way (Plus or above; Paper&nbsp;1 Question&nbsp;1 is free). Did Paper&nbsp;1 on paper? On the Answers page, tap Mark Paper&nbsp;1, then tap each mark you earned in our marking scheme: you see your score and the level it matches. Haven’t done the papers yet? Under Do it in the app, tap Start beside Paper&nbsp;2 · timed (45&nbsp;questions in 75&nbsp;minutes, marked the moment you submit) or beside Paper&nbsp;1 · long questions (2&nbsp;h&nbsp;15&nbsp;min, then you mark it yourself). Both are free.</span><span data-zh>撳「答⁠案」隔籬嘅「開⁠啟」：卷⁠一每部分嘅最後答案，同卷⁠二 45&nbsp;題嘅答案，喺 App 入面免費睇。撳「完⁠整⁠題⁠解」隔籬嘅「開⁠啟」，就睇到兩⁠份⁠卷每⁠一⁠題、每⁠一⁠步，按 DSE 格式寫出（需要 Plus 或以上計劃；卷⁠一第&nbsp;1&nbsp;題免費）。卷⁠一喺紙上做咗？喺「答⁠案」版撳「為⁠卷⁠一⁠評⁠分」，再喺評卷參考撳你攞到嘅每⁠一⁠分，就睇到分數同相應等級。未做卷？喺「在 App 內⁠作⁠答」，撳「卷⁠二 · 限⁠時⁠作⁠答」隔籬嘅「開⁠始」（45&nbsp;題、75&nbsp;分⁠鐘，交卷即時評分），或者「卷⁠一 · 長⁠題⁠目」隔籬嘅「開⁠始」（2&nbsp;小⁠時&nbsp;15&nbsp;分⁠鐘，之後自己評分）。兩⁠份⁠卷都免費。</span></span>
+      </li>
+    </ol>
+
+    <p class="note">
+      <span data-en><b>On a computer or an Android phone?</b> The app runs on iPhone and iPad. Open this page on one of them, or scan the code on the paper again with its camera.</span>
+      <span data-zh><b>用緊電腦或者 Android 手機？</b>個 App 只支援 iPhone 同 iPad。用 iPhone 或 iPad 開呢頁，或者用佢個相機再掃一次試卷上面個 QR code。</span>
+    </p>
+  </main>
+
+  <footer>
+    <span>&copy; Crestellar Academy</span>
+    <a href="/"><span data-en>See everything in the app</span><span data-zh>睇吓個 App 有咩功能</span> &rarr;</a>
+  </footer>
+</div>
+
+<script>
+  // Same rule and the same saved choice as the home page: Chinese by default,
+  // English for ?lang=en or a visitor who tapped EN.
+  const htmlEl = document.documentElement;
+  function setLang(l){
+    htmlEl.setAttribute('data-lang', l);
+    htmlEl.setAttribute('lang', l === 'zh' ? 'zh-Hant' : 'en');
+    document.getElementById('btn-en').classList.toggle('on', l === 'en');
+    document.getElementById('btn-zh').classList.toggle('on', l === 'zh');
+  }
+  function chooseLang(l){ setLang(l); try { localStorage.setItem('site_lang_choice', l); } catch(e){} }
+  document.getElementById('btn-en').addEventListener('click', () => chooseLang('en'));
+  document.getElementById('btn-zh').addEventListener('click', () => chooseLang('zh'));
+  const urlLang = new URLSearchParams(location.search).get('lang');
+  let chosen = null;
+  try { chosen = localStorage.getItem('site_lang_choice'); } catch(e){}
+  setLang(['en','zh'].includes(urlLang) ? urlLang : (chosen === 'en' ? 'en' : 'zh'));
+</script>
+</body>
+</html>
