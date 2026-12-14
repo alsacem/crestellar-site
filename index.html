@@ -233,6 +233,14 @@
   .xmas-main{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin:12px 0 8px;color:#FFF6E6;font-weight:700;font-size:1.1rem}
   .xmas-main b{font-family:var(--en-display),var(--zh-display),var(--body);font-weight:900;font-size:clamp(2.4rem,7vw,3.4rem);line-height:1;color:#FFD772;text-shadow:0 0 28px rgba(255,196,92,.45);white-space:nowrap}
   .xmas p{color:#F6DCCB;font-size:.95rem;line-height:1.55;max-width:680px;margin:0 auto}
+  /* Christmas offer 2026 on the plan cards: shown only while the pricing section has the class xmas-on */
+  .pricing:not(.xmas-on) .x-only{display:none!important}
+  .pricing.xmas-on .x-hide{display:none!important}
+  .p-was{display:flex;align-items:center;gap:8px;margin-bottom:-5px;font:600 1.05rem/1.2 var(--en-display),var(--body);color:rgba(244,242,250,.78)}
+  .p-was s{text-decoration:line-through;text-decoration-color:#FF6B5E;text-decoration-thickness:2px}
+  .p-off{font:700 10.5px/1 var(--body);color:#4A1116;background:linear-gradient(120deg,#FFE08A,#FFC25A);border-radius:999px;padding:4px 8px;white-space:nowrap}
+  .p-now{color:#FFD772}
+  .p-terms{font-size:.8rem;line-height:1.4;color:#F6DCCB;margin-top:-3px}
   /* monthly / annual toggle */
   .bill-toggle{display:flex;justify-content:center;margin:0 0 26px}
   .bill-toggle .seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.06)}
@@ -1023,7 +1031,8 @@
     </section>
 
     <!-- ============ PRICING ============ -->
-    <section class="pricing" id="pricing" data-bill="m">
+    <!-- Christmas offer 2026: the class xmas-on shows the offer prices on the plan cards (crossed-out normal price, offer price, terms). On 1 Jan 2027 remove xmas-on and the banner. -->
+    <section class="pricing xmas-on" id="pricing" data-bill="m">
       <div class="sec-head reveal">
         <h2 class="sec-title"><span data-en>Simple plans, honest free tier</span><span data-zh>收費簡單，免費都好用</span></h2>
         <p class="sec-sub">
@@ -1094,8 +1103,11 @@
         <div class="plan" style="--pc:#63E6BE">
           <div class="p-name">Plus</div>
           <div class="p-tag"><span data-en>For steady weekly practice</span><span data-zh>每星期穩定操練</span></div>
-          <div class="p-price"><span class="bill-m">HK$38<span class="per"> / <span data-en>month</span><span data-zh>月</span></span></span><span class="bill-y">HK$358<span class="per"> / <span data-en>year</span><span data-zh>年</span></span></span></div>
-          <div class="p-permo bill-y">≈ HK$29.8 / <span data-en>month</span><span data-zh>月</span></div>
+          <div class="p-was x-only"><s class="bill-m">HK$38</s><s class="bill-y">HK$358</s><span class="p-off"><span data-en>30% off</span><span data-zh>7折</span></span></div>
+          <div class="p-price"><span class="bill-m"><span class="x-hide">HK$38</span><span class="x-only p-now">HK$26</span><span class="per"> / <span data-en>month</span><span data-zh>月</span></span></span><span class="bill-y"><span class="x-hide">HK$358</span><span class="x-only p-now">HK$250</span><span class="per"> / <span data-en>year</span><span data-zh>年</span></span></span></div>
+          <div class="p-permo bill-y x-hide">≈ HK$29.8 / <span data-en>month</span><span data-zh>月</span></div>
+          <div class="p-permo bill-y x-only">≈ HK$20.8 / <span data-en>month</span><span data-zh>月</span></div>
+          <div class="p-terms x-only"><span class="bill-m"><span data-en>for your first 3 months, <span class="nw">then HK$38 / month</span></span><span data-zh>首3個月，<span class="nw">之後 HK$38 / 月</span></span></span><span class="bill-y"><span data-en>for your first year, <span class="nw">then HK$358 / year</span></span><span data-zh>首年，<span class="nw">之後 HK$358 / 年</span></span></span></div>
           <div class="p-tokens">⚡ 500 / <span data-en>month</span><span data-zh>月</span></div>
           <ul>
             <li><span data-en>No ads</span><span data-zh>無廣告</span></li>
@@ -1110,8 +1122,11 @@
           <div class="pop-badge"><span data-en>Most popular</span><span data-zh>最多人揀</span></div>
           <div class="p-name">Pro</div>
           <div class="p-tag"><span data-en>Practise every day</span><span data-zh>日日都操練</span></div>
-          <div class="p-price"><span class="bill-m">HK$78<span class="per"> / <span data-en>month</span><span data-zh>月</span></span></span><span class="bill-y">HK$748<span class="per"> / <span data-en>year</span><span data-zh>年</span></span></span></div>
-          <div class="p-permo bill-y">≈ HK$62.3 / <span data-en>month</span><span data-zh>月</span></div>
+          <div class="p-was x-only"><s class="bill-m">HK$78</s><s class="bill-y">HK$748</s><span class="p-off"><span data-en>30% off</span><span data-zh>7折</span></span></div>
+          <div class="p-price"><span class="bill-m"><span class="x-hide">HK$78</span><span class="x-only p-now">HK$54</span><span class="per"> / <span data-en>month</span><span data-zh>月</span></span></span><span class="bill-y"><span class="x-hide">HK$748</span><span class="x-only p-now">HK$520</span><span class="per"> / <span data-en>year</span><span data-zh>年</span></span></span></div>
+          <div class="p-permo bill-y x-hide">≈ HK$62.3 / <span data-en>month</span><span data-zh>月</span></div>
+          <div class="p-permo bill-y x-only">≈ HK$43.3 / <span data-en>month</span><span data-zh>月</span></div>
+          <div class="p-terms x-only"><span class="bill-m"><span data-en>for your first 3 months, <span class="nw">then HK$78 / month</span></span><span data-zh>首3個月，<span class="nw">之後 HK$78 / 月</span></span></span><span class="bill-y"><span data-en>for your first year, <span class="nw">then HK$748 / year</span></span><span data-zh>首年，<span class="nw">之後 HK$748 / 年</span></span></span></div>
           <div class="p-tokens">⚡ 1,500 / <span data-en>month</span><span data-zh>月</span></div>
           <ul>
             <li><span data-en>No ads</span><span data-zh>無廣告</span></li>
@@ -1122,8 +1137,11 @@
         <div class="plan" style="--pc:#AF7AFF">
           <div class="p-name">Max 5×</div>
           <div class="p-tag"><span data-en>Serious exam preparation</span><span data-zh>認真備戰DSE</span></div>
-          <div class="p-price"><span class="bill-m">HK$128<span class="per"> / <span data-en>month</span><span data-zh>月</span></span></span><span class="bill-y">HK$1,228<span class="per"> / <span data-en>year</span><span data-zh>年</span></span></span></div>
-          <div class="p-permo bill-y">≈ HK$102.3 / <span data-en>month</span><span data-zh>月</span></div>
+          <div class="p-was x-only"><s class="bill-m">HK$128</s><s class="bill-y">HK$1,228</s><span class="p-off"><span data-en>30% off</span><span data-zh>7折</span></span></div>
+          <div class="p-price"><span class="bill-m"><span class="x-hide">HK$128</span><span class="x-only p-now">HK$89</span><span class="per"> / <span data-en>month</span><span data-zh>月</span></span></span><span class="bill-y"><span class="x-hide">HK$1,228</span><span class="x-only p-now">HK$859</span><span class="per"> / <span data-en>year</span><span data-zh>年</span></span></span></div>
+          <div class="p-permo bill-y x-hide">≈ HK$102.3 / <span data-en>month</span><span data-zh>月</span></div>
+          <div class="p-permo bill-y x-only">≈ HK$71.6 / <span data-en>month</span><span data-zh>月</span></div>
+          <div class="p-terms x-only"><span class="bill-m"><span data-en>for your first 3 months, <span class="nw">then HK$128 / month</span></span><span data-zh>首3個月，<span class="nw">之後 HK$128 / 月</span></span></span><span class="bill-y"><span data-en>for your first year, <span class="nw">then HK$1,228 / year</span></span><span data-zh>首年，<span class="nw">之後 HK$1,228 / 年</span></span></span></div>
           <div class="p-tokens">⚡ 7,500 / <span data-en>month</span><span data-zh>月</span></div>
           <ul>
             <li><span data-en>No ads</span><span data-zh>無廣告</span></li>
@@ -1139,8 +1157,11 @@
         <div class="plan" style="--pc:#7B7BF5">
           <div class="p-name">Max 20×</div>
           <div class="p-tag"><span data-en>Tutor-level intensity</span><span data-zh>導師級強度</span></div>
-          <div class="p-price"><span class="bill-m">HK$268<span class="per"> / <span data-en>month</span><span data-zh>月</span></span></span><span class="bill-y">HK$2,588<span class="per"> / <span data-en>year</span><span data-zh>年</span></span></span></div>
-          <div class="p-permo bill-y">≈ HK$215.7 / <span data-en>month</span><span data-zh>月</span></div>
+          <div class="p-was x-only"><s class="bill-m">HK$268</s><s class="bill-y">HK$2,588</s><span class="p-off"><span data-en>30% off</span><span data-zh>7折</span></span></div>
+          <div class="p-price"><span class="bill-m"><span class="x-hide">HK$268</span><span class="x-only p-now">HK$183</span><span class="per"> / <span data-en>month</span><span data-zh>月</span></span></span><span class="bill-y"><span class="x-hide">HK$2,588</span><span class="x-only p-now">HK$1,800</span><span class="per"> / <span data-en>year</span><span data-zh>年</span></span></span></div>
+          <div class="p-permo bill-y x-hide">≈ HK$215.7 / <span data-en>month</span><span data-zh>月</span></div>
+          <div class="p-permo bill-y x-only">≈ HK$150 / <span data-en>month</span><span data-zh>月</span></div>
+          <div class="p-terms x-only"><span class="bill-m"><span data-en>for your first 3 months, <span class="nw">then HK$268 / month</span></span><span data-zh>首3個月，<span class="nw">之後 HK$268 / 月</span></span></span><span class="bill-y"><span data-en>for your first year, <span class="nw">then HK$2,588 / year</span></span><span data-zh>首年，<span class="nw">之後 HK$2,588 / 年</span></span></span></div>
           <div class="p-tokens">⚡ 30,000 / <span data-en>month</span><span data-zh>月</span></div>
           <ul>
             <li><span data-en>No ads</span><span data-zh>無廣告</span></li>
